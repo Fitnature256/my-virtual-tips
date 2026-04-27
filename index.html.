@@ -1,1 +1,61 @@
- <h1>My Betting Site is Coming Soon</h1> 
+// components/Dashboard.js
+import { ChevronDown, Trophy, Zap } from 'lucide-react';
+
+const leagues = [
+  { name: 'English League', color: 'bg-blue-600', matches: 10, icon: '🏴󠁧󠁢󠁥󠁮󠁧󠁿' },
+  { name: 'Spanish League', color: 'bg-yellow-500', matches: 10, icon: '🇪🇸' },
+  { name: 'Italian League', color: 'bg-green-600', matches: 10, icon: '🇮🇹' },
+  { name: 'German League', color: 'bg-red-600', matches: 10, icon: '🇩🇪' },
+];
+
+export default function BettingDashboard() {
+  return (
+    <div className="min-h-screen bg-[#0a0f1a] text-white p-4 font-sans">
+      {/* Header Stats */}
+      <div className="grid grid-cols-3 gap-2 mb-6">
+        <div className="bg-[#161b2c] p-3 rounded-xl border border-white/5 text-center">
+          <p className="text-xs text-gray-400">Season</p>
+          <p className="font-bold">4829</p>
+        </div>
+        <div className="bg-[#161b2c] p-3 rounded-xl border border-white/5 text-center">
+          <p className="text-xs text-gray-400">Round</p>
+          <p className="font-bold">14</p>
+        </div>
+        <div className="bg-[#161b2c] p-3 rounded-xl border border-white/5 text-center">
+          <p className="text-xs text-gray-400">ID</p>
+          <p className="font-bold">#VS82</p>
+        </div>
+      </div>
+
+      {/* Betting Market Tabs */}
+      <div className="flex gap-2 overflow-x-auto pb-4 no-scrollbar">
+        {['1X2', 'Over/Under', 'BTTS', 'Double Chance', 'HT/FT'].map((tab) => (
+          <button key={tab} className="bg-[#1e263d] px-4 py-2 rounded-full text-sm font-medium whitespace-nowrap active:bg-blue-500">
+            {tab}
+          </button>
+        ))}
+      </div>
+
+      {/* League Accordion List */}
+      <div className="space-y-3">
+        {leagues.map((league) => (
+          <div key={league.name} className="bg-[#161b2c] rounded-2xl overflow-hidden border border-white/5">
+            <div className="flex items-center justify-between p-4 cursor-pointer">
+              <div className="flex items-center gap-3">
+                <div className={`${league.color} p-2 rounded-lg text-xl shadow-lg`}>
+                  {league.icon}
+                </div>
+                <div>
+                  <h3 className="font-bold">{league.name}</h3>
+                  <p className="text-xs text-gray-500">{league.matches} matches available</p>
+                </div>
+              </div>
+              <ChevronDown className="text-gray-500" size={20} />
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
